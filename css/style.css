@@ -21,10 +21,24 @@ html {
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
 }
 
+html,
 body {
-    background-color: var(--white);
-    color: var(--dark-text);
-    line-height: 1.6;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+/* Impede que grids ou cards estourem a largura da tela */
+.grid-2-cols,
+.grid-3-cols,
+.grid-4-cols {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+
+img,
+video,
+iframe {
+    max-width: 100%;
+    height: auto;
 }
 
 header {
@@ -37,6 +51,7 @@ header {
     align-items: center;
     padding: 1rem 5%;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    flex-direction: column;
 }
 
 .logo-container {
@@ -470,6 +485,7 @@ footer {
     margin: 0 auto;
     display: flex;
     justify-content: space-between;
+    flex-direction: column;
     align-items: center;
     flex-wrap: wrap;
     gap: 1rem;
@@ -477,13 +493,22 @@ footer {
 
 .footer-nav {
     display: flex;
-    gap: 1.5rem;
+    gap: 1rem;
+    column-count: 3;
+    -moz-column-count: 3;
+    -webkit-column-count: 3;
+    width: 100%;
+    justify-content: center;
+}
+
+.footer-nav a {
+    font-size: 0.61rem;
 }
 
 footer a {
     color: var(--lesswhite);
     text-decoration: none;
-    font-size: 0.9rem;
+    font-size: 0.5rem;
     transition: color 0.2s ease;
 }
 
@@ -491,26 +516,98 @@ footer a:hover {
     color: var(--blue1);
 }
 
-@media (max-width: 900px) {
+/* Ajustes específicos para Smartphones (telas até 600px) */
+@media (max-width: 600px) {
+
+    /* 1. Ajusta o tamanho das fontes principais */
+    .starting {
+        height: auto;
+        min-height: 300px;
+        padding: 3rem 1rem;
+    }
+
+    .starting-content h1 {
+        font-size: 1.75rem;
+        line-height: 1.2;
+    }
+
+    .starting-content p {
+        font-size: 1rem;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+    }
+
+    /* 2. Evita que o header ocupe muita altura da tela no mobile */
     header {
+        position: relative;
+        /* Remove o sticky no mobile para liberar espaço de tela */
+        padding: 0.8rem 4%;
+        display: flex;
+        justify-content: center;
         flex-direction: column;
-        gap: 1rem;
     }
 
     .nav-menu {
-        flex-wrap: wrap;
-        justify-content: center;
+        gap: 0.8rem 1.2rem;
+        display: flex;
+        flex-direction: column;
     }
 
-    .card-alert,
-    .card-success {
+    .nav-menu a {
+        font-size: 0.85rem;
+    }
+
+    /* 3. Ajusta o carrossel para proporção mobile */
+    .carousel-container {
+        margin: 0 1rem 2rem 1rem;
+        /* Dá respiro nas laterais no celular */
+    }
+
+    .carousel-slide img {
+        height: 240px;
+    }
+
+    .carousel-btn {
+        width: 34px;
+        height: 34px;
+        font-size: 0.9rem;
+    }
+
+    /* 4. Garante que os grids não causem rolagem horizontal em telas estreitas */
+    .grid-2-cols,
+    .grid-3-cols,
+    .grid-4-cols {
+        grid-template-columns: 1fr;
+        /* Força 1 coluna por linha no celular */
+        gap: 1.2rem;
+    }
+
+    /* 5. Reduz espaçamentos internos para ganhar área útil */
+    .section-container {
+        padding: 0 1rem;
+        margin-bottom: 2.5rem;
+    }
+
+    .bg-light-box {
+        padding: 2rem 1rem;
+    }
+
+    .card {
+        padding: 1.4rem;
+    }
+
+    .footer-container,
+    .foot-container {
         flex-direction: column;
+        text-align: center;
+    }
+
+
+    .footer-nav {
+        flex-direction: row;
         align-items: center;
-        text-align: center;
-    }
-
-    .footer-container {
-        flex-direction: column;
-        text-align: center;
+        gap: 0.3rem;
     }
 }
