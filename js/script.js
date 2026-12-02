@@ -1,5 +1,5 @@
 function voltarProjectPage() {
-    window.location.href = "/projetos";
+    window.location.href = "https://senaisp-unid601-projetos.github.io/senai-workshop-2026/index.html";
 }
 
 document.addEventListener("DOMContentLoaded", () => {
